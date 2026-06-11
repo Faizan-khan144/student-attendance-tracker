@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">ttendance<span class="logo-accent">.</span></span>
+      </div>
+      <div class="header-meta">
+        <span id="current-date" class="mono"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card" id="stat-total">
+        <span class="stat-value mono" id="total-count">0</span>
+        <span class="stat-label">Students</span>
+      </div>
+      <div class="stat-card present" id="stat-present">
+        <span class="stat-value mono" id="present-count">0</span>
+        <span class="stat-label">Present</span>
+      </div>
+      <div class="stat-card absent" id="stat-absent">
+        <span class="stat-value mono" id="absent-count">0</span>
+        <span class="stat-label">Absent</span>
+      </div>
+      <div class="stat-card rate" id="stat-rate">
+        <span class="stat-value mono" id="rate-value">—</span>
+        <span class="stat-label">Attendance Rate</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="add-student-form">
+        <input
+          type="text"
+          id="student-name-input"
+          class="input-field"
+          placeholder="Student name..."
+          maxlength="40"
+          autocomplete="off"
+        />
+        <input
+          type="text"
+          id="student-id-input"
+          class="input-field short"
+          placeholder="ID / Roll no."
+          maxlength="10"
+          autocomplete="off"
+        />
+        <button class="btn btn-add" id="add-btn" onclick="addStudent()">+ Add</button>
+      </div>
+      <div class="bulk-actions">
+        <button class="btn btn-ghost" onclick="markAll('present')">✓ All Present</button>
+        <button class="btn btn-ghost" onclick="markAll('absent')">✗ All Absent</button>
+        <button class="btn btn-ghost" onclick="resetAll()">↺ Reset</button>
+        <button class="btn btn-outline" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Filter -->
+    <section class="filter-row">
+      <input type="text" id="search-input" class="input-field search" placeholder="Search students..." oninput="filterStudents()" />
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all" onclick="setFilter('all', this)">All</button>
+        <button class="tab" data-filter="present" onclick="setFilter('present', this)">Present</button>
+        <button class="tab" data-filter="absent" onclick="setFilter('absent', this)">Absent</button>
+        <button class="tab" data-filter="unmarked" onclick="setFilter('unmarked', this)">Unmarked</button>
+      </div>
+    </section>
+
+    <!-- Student List -->
+    <section class="student-list-section">
+      <div id="student-list" class="student-list">
+        <!-- Populated by JS -->
+      </div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📋</div>
+        <p>No students yet. Add one above.</p>
+      </div>
+      <div id="no-results" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <p>No students match your search.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
